@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no"/>
   <title>Crashout ATL - TikTok Mini Games</title>
   <!-- PWA -->
-  <link rel="manifest" href="manifest.json"/>
+  <link rel="manifest" href="/manifest.json?v=14"/>
   <meta name="theme-color" content="#0a0a14"/>
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
@@ -624,7 +624,7 @@
     </div>
   </div>
 
-  <script>window.CROC_SERVER = 'https://croc-clash-production.up.railway.app/';</script>
+  <script>window.CROC_SERVER = 'https://croc-clash-production.up.railway.app';</script>
   <!-- Block ALL zoom: pinch, double-tap, Ctrl+scroll, Ctrl+/-/0, keyboard shortcuts -->
   <script>
   document.addEventListener('gesturestart', function(e){ e.preventDefault(); }, {passive:false});
@@ -660,14 +660,25 @@
       </div>
     </div>
   </div>
-  <script src="tiktok-sdk.js"></script>
-  <script src="multiplayer.js"></script>
-  <script src="game.js"></script>
+  <script src="/tiktok-sdk.js?v=14"></script>
+  <script src="/multiplayer.js?v=14"></script>
+  <script src="/game.js?v=14"></script>
   <script>
     // Register PWA Service Worker (skip inside TikTok Mini Game)
-    if('serviceWorker' in navigator && typeof TTMinis === 'undefined'){
-      navigator.serviceWorker.register('sw.js', { scope: './' }).catch(()=>{});
-    }
+    if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations()
+    .then(registrations => {
+      return Promise.all(
+        registrations.map(reg => reg.unregister())
+      );
+    });
+
+  caches.keys().then(keys => {
+    return Promise.all(
+      keys.map(key => caches.delete(key))
+    );
+  });
+  }
 
     // PWA Install Button
     let deferredPrompt = null;

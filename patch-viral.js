@@ -687,7 +687,7 @@ replaceHTML(
 // 10. ADD LEADERBOARD / BATTLE PASS / SHARE OVERLAYS TO HTML
 // ═══════════════════════════════════════════════════════════
 replaceHTML(
-  `<script>window.CROC_SERVER = 'https://croc-clash-production.up.railway.app/';</script>`,
+  `<script>window.CROC_SERVER = 'https://croc-clash-production.up.railway.app';</script>`,
   `<!-- ══════ LEADERBOARD OVERLAY ══════ -->
   <div id="leaderboard-screen" class="hidden" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:120;background:rgba(5,5,16,.92);backdrop-filter:blur(12px)">
     <div class="glass" style="padding:28px 32px;max-width:500px;width:90%;max-height:85vh;overflow-y:auto">
@@ -727,7 +727,7 @@ replaceHTML(
     </div>
   </div>
 
-  <script>window.CROC_SERVER = 'https://croc-clash-production.up.railway.app/';</script>`,
+  <script>window.CROC_SERVER = 'https://croc-clash-production.up.railway.app';</script>`,
   'Added leaderboard, share, arena select overlays to HTML'
 );
 
