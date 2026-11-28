@@ -5356,7 +5356,7 @@ $('lobby-back').addEventListener('click',()=>{
 $('lobby-share').addEventListener('click',()=>{
   const code = $('lobby-room-code')?.textContent?.trim();
   if(!code) return;
-  const pwaBase = window.location.origin + window.location.pathname;
+  const pwaBase = window.location.origin + '/';
   const url = pwaBase + '?room=' + encodeURIComponent(code);
   const msg = '\uD83D\uDC0A Join my Crashout ATL match! ' + url;
   // TikTok in-app share
