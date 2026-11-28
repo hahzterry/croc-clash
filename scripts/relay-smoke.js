@@ -1,7 +1,7 @@
 'use strict';
 const WebSocket=require('ws');
 
-const BASE=(process.env.CROC_BASE||'https://web-production-66a24.up.railway.app').replace(/\/$/,'');
+const BASE=(process.env.CROC_BASE||'https://croc-clash-production.up.railway.app/').replace(/\/$/,'');
 const WS=BASE.replace(/^https:/,'wss:').replace(/^http:/,'ws:');
 const PROTOCOL=4;
 const CLIENT_VERSION='croc-web-8.4';

@@ -152,7 +152,7 @@ const TT = (() => {
       const canShare = TTMinis.game.canIUse && TTMinis.game.canIUse('shareAppMessage');
       if (canShare) {
         TTMinis.game.shareAppMessage({
-          title: title || 'Can you beat me in Croc Clash? 🐊',
+          title: title || 'Can you beat me in Crashout ATL? 🐊',
           imageUrl: imageUrl || '',
           success: () => { console.log('[TT] Shared successfully.'); },
           fail: () => {},

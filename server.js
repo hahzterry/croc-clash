@@ -245,5 +245,5 @@ function handleMessage(ws,msg){
 }
 
 httpServer.listen(PORT,()=>{
-  console.log('Croc Clash multiplayer v4 on port '+PORT);
+  console.log('Crashout ATL multiplayer v4 on port '+PORT);
 });

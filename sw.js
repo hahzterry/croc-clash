@@ -1,4 +1,4 @@
-// Croc Clash Service Worker — PWA Offline Support
+// Crashout ATL Service Worker — PWA Offline Support
 const CACHE_NAME = 'croc-clash-v13.9';
 
 // Core assets cached on install (everything needed to play offline)

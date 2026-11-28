@@ -17,7 +17,7 @@
   ],
   "author": "",
   "license": "ISC",
-  "description": "Croc Clash online multiplayer WebSocket server",
+  "description": "Crashout ATL online multiplayer WebSocket server",
   "dependencies": {
     "ws": "^8.20.0"
   }

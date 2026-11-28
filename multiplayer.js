@@ -1,4 +1,4 @@
-// multiplayer.js — Online Multiplayer Client for Croc Clash (v2.0)
+// multiplayer.js — Online Multiplayer Client for Crashout ATL (v2.0)
 const MP = (() => {
   let ws = null;
   let roomCode = null;

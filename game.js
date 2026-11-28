@@ -1,5 +1,5 @@
 // ============================================================
-//  CROC CLASH — PRODUCTION v8.0
+//  CRASHOUT ATL — PRODUCTION v8.0
 //  Online Multiplayer + TikTok Mini Game + Pillow Combat
 //  WebSocket rooms, host/guest sync, TikTok SDK integration.
 // ============================================================
@@ -5356,9 +5356,9 @@ $('lobby-back').addEventListener('click',()=>{
 $('lobby-share').addEventListener('click',()=>{
   const code = $('lobby-room-code')?.textContent?.trim();
   if(!code) return;
-  const pwaBase = 'https://surfguy1985.github.io/croc-clash-server/';
+  const pwaBase = 'https://crashout-atl.vercel.app/';
   const url = pwaBase + '?room=' + code;
-  const msg = '\uD83D\uDC0A Join my Croc Clash match! ' + url;
+  const msg = '\uD83D\uDC0A Join my Crashout ATL match! ' + url;
   // TikTok in-app share
   if(typeof TT !== 'undefined' && TT.isInTikTok()){
     TT.shareGame(msg);
@@ -5379,7 +5379,7 @@ $('lobby-share').addEventListener('click',()=>{
   });
   // Also try native share sheet (works in Safari, some WebViews)
   if(navigator.share){
-    navigator.share({ title:'Croc Clash', text: msg, url }).catch(()=>{});
+    navigator.share({ title:'Crashout ATL', text: msg, url }).catch(()=>{});
   }
 });
 
@@ -5471,7 +5471,7 @@ function showShareScreen(){
   cx.fillStyle=bg;cx.fillRect(0,0,W,H);
   // Title
   cx.font='bold 48px "Bebas Neue",sans-serif';cx.fillStyle='#ffd740';cx.textAlign='center';
-  cx.fillText('CROC CLASH',W/2,60);
+  cx.fillText('CRASHOUT ATL',W/2,60);
   cx.font='18px "Bebas Neue",sans-serif';cx.fillStyle='#ff6b35';cx.fillText('K.O. HIGHLIGHT',W/2,88);
   // Winner
   cx.font='bold 42px "Bebas Neue",sans-serif';
@@ -5492,7 +5492,7 @@ function showShareScreen(){
   }
   // CTA
   cx.font='20px "Fredoka",sans-serif';cx.fillStyle='rgba(255,255,255,.5)';
-  cx.fillText('Play CROC CLASH on TikTok!',W/2,480);
+  cx.fillText('Play CRASHOUT ATL on TikTok!',W/2,480);
   cx.font='14px "Space Grotesk",sans-serif';cx.fillStyle='rgba(255,255,255,.25)';
   cx.fillText('croc-clash.tiktok.com',W/2,510);
 
@@ -5502,16 +5502,16 @@ document.getElementById('share-close')?.addEventListener('click', () => { const 
 document.getElementById('btn-share-clip')?.addEventListener('click', showShareScreen);
 document.getElementById('share-copy')?.addEventListener('click', () => {
   const url = window.location.origin + window.location.pathname + '?challenge=1';
-  safeClipWrite('🐊 I just dominated in CROC CLASH! Can you beat my streak? ' + url);
+  safeClipWrite('🐊 I just dominated in CRASHOUT ATL! Can you beat my streak? ' + url);
 });
 document.getElementById('share-tiktok')?.addEventListener('click', () => {
   // TikTok Mini Games sharing API
   if(typeof TT !== 'undefined' && TT.isInTikTok()){
-    TT.shareGame('🐊 CROC CLASH K.O.! ' + (koClipData ? koClipData.winner + ' WINS!' : 'Epic battle!'));
+    TT.shareGame('🐊 CRASHOUT ATL K.O.! ' + (koClipData ? koClipData.winner + ' WINS!' : 'Epic battle!'));
   } else {
     // Fallback: copy link
     const url = window.location.origin + window.location.pathname + '?challenge=1';
-    safeClipWrite('🐊 CROC CLASH K.O.! ' + url);
+    safeClipWrite('🐊 CRASHOUT ATL K.O.! ' + url);
     alert('Link copied! Share it on TikTok.');
   }
 });
