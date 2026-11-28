@@ -1,7 +1,7 @@
 // tiktok-sdk.js — TikTok Mini Games Integration v2
 // Wraps TTMinis.game SDK calls with safe fallbacks for non-TikTok environments
 const TT = (() => {
-  const CLIENT_KEY = 'aw03b1s28ro7gz75';
+  const CLIENT_KEY = 'mg9e02r23cejl1o3';
   let initialized = false;
   let loggedIn = false;
   let userCode = null;

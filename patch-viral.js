@@ -157,8 +157,8 @@ let activeMutator = MUTATORS[0];
 function rollMutator(){ return pick(MUTATORS); }
 
 // ─── VICTORY FINISHERS ───
-const FINISHERS_GARY = ['BELLY FLOP!!','GATOR CHOMP!!','TAIL TORNADO!!','PILLOW TSUNAMI!!'];
-const FINISHERS_CARL = ['SAX SOLO!!','CROC ROCK!!','SNAP ATTACK!!','FEATHER STORM!!'];
+const FINISHERS_CANDY = ['BELLY FLOP!!','GATOR CHOMP!!','TAIL TORNADO!!','PILLOW TSUNAMI!!'];
+const FINISHERS_HAHZ = ['SAX SOLO!!','CROC ROCK!!','SNAP ATTACK!!','FEATHER STORM!!'];
 
 // ─── KO HIGHLIGHT / CLIP SYSTEM ───
 let koClipData = null; // stores data for generating KO clip
@@ -576,7 +576,7 @@ replace(
   $('res-winner').textContent=\`🐊 \${w.name} \${pick(WIN_LINES)}\`;
   $('res-winner').style.color=wc;
   $('res-score').textContent=\`\${p1.wins} — \${p2.wins}\`;
-  $('res-grid').innerHTML=\`<div><div class="v">\${matchStats.p1h}</div><div class="l">Gary Hits</div></div><div><div class="v">\${matchStats.p2h}</div><div class="l">Carl Hits</div></div><div><div class="v">\${matchStats.p1c}</div><div class="l">Gary Best Combo</div></div><div><div class="v">\${matchStats.p2c}</div><div class="l">Carl Best Combo</div></div><div><div class="v">\${matchStats.p1p}</div><div class="l">Gary Parries</div></div><div><div class="v">\${matchStats.p2p}</div><div class="l">Carl Parries</div></div>\`;
+  $('res-grid').innerHTML=\`<div><div class="v">\${matchStats.p1h}</div><div class="l">Candy Hits</div></div><div><div class="v">\${matchStats.p2h}</div><div class="l">Hahz Hits</div></div><div><div class="v">\${matchStats.p1c}</div><div class="l">Candy Best Combo</div></div><div><div class="v">\${matchStats.p2c}</div><div class="l">Hahz Best Combo</div></div><div><div class="v">\${matchStats.p1p}</div><div class="l">Candy Parries</div></div><div><div class="v">\${matchStats.p2p}</div><div class="l">Hahz Parries</div></div>\`;
   // Play alternating winner cinematic finishing video (locked = unskippable)
   playSpecialVideo(getKOVideo(w), 7000, true);
   // Show result screen after a short delay so video plays first
@@ -601,7 +601,7 @@ replace(
   const l=w===p1?p2:p1;
   const wc=w===p1?'var(--p1)':'var(--p2)';
   // Victory finisher text
-  const finisher = w.charKey==='gary' ? pick(FINISHERS_GARY) : pick(FINISHERS_CARL);
+  const finisher = w.charKey==='candy' ? pick(FINISHERS_CANDY) : pick(FINISHERS_HAHZ);
   $('res-winner').textContent=\`🐊 \${w.name} \${pick(WIN_LINES)}\`;
   $('res-winner').style.color=wc;
   $('res-score').textContent=\`\${p1.wins} — \${p2.wins}\`;
@@ -610,7 +610,7 @@ replace(
   const tier = getPlayerTier();
   const dailyStr = dailyChallenge && !dailyChallengeComplete ? \`<div style="grid-column:span 2;padding-top:8px;border-top:1px solid rgba(255,255,255,.06)"><div class="v" style="font-size:14px">\${dailyChallenge.icon} \${dailyChallenge.desc}</div><div class="l">DAILY CHALLENGE</div></div>\` : (dailyChallengeComplete ? '<div style="grid-column:span 2"><div class="v" style="color:#4ade80">✅ DAILY COMPLETE!</div></div>' : '');
 
-  $('res-grid').innerHTML=\`<div><div class="v">\${matchStats.p1h}</div><div class="l">Gary Hits</div></div><div><div class="v">\${matchStats.p2h}</div><div class="l">Carl Hits</div></div><div><div class="v">\${matchStats.p1c}</div><div class="l">Gary Best Combo</div></div><div><div class="v">\${matchStats.p2c}</div><div class="l">Carl Best Combo</div></div><div><div class="v">\${matchStats.p1p}</div><div class="l">Gary Parries</div></div><div><div class="v">\${matchStats.p2p}</div><div class="l">Carl Parries</div></div><div style="grid-column:span 2;border-top:1px solid rgba(255,255,255,.08);padding-top:8px;margin-top:4px"><div class="v" style="font-size:15px">\${tier.icon} \${tier.name}</div><div class="l">RANK — \${playerElo} ELO</div></div>\${dailyStr}\`;
+  $('res-grid').innerHTML=\`<div><div class="v">\${matchStats.p1h}</div><div class="l">Candy Hits</div></div><div><div class="v">\${matchStats.p2h}</div><div class="l">Hahz Hits</div></div><div><div class="v">\${matchStats.p1c}</div><div class="l">Candy Best Combo</div></div><div><div class="v">\${matchStats.p2c}</div><div class="l">Hahz Best Combo</div></div><div><div class="v">\${matchStats.p1p}</div><div class="l">Candy Parries</div></div><div><div class="v">\${matchStats.p2p}</div><div class="l">Hahz Parries</div></div><div style="grid-column:span 2;border-top:1px solid rgba(255,255,255,.08);padding-top:8px;margin-top:4px"><div class="v" style="font-size:15px">\${tier.icon} \${tier.name}</div><div class="l">RANK — \${playerElo} ELO</div></div>\${dailyStr}\`;
 
   // Play alternating winner cinematic finishing video (locked = unskippable)
   playSpecialVideo(getKOVideo(w), 7000, true);
@@ -791,7 +791,7 @@ function showShareScreen(){
   cx.font='18px "Bebas Neue",sans-serif';cx.fillStyle='#ff6b35';cx.fillText('K.O. HIGHLIGHT',W/2,88);
   // Winner
   cx.font='bold 42px "Bebas Neue",sans-serif';
-  cx.fillStyle=koClipData.winnerChar==='gary'?'#4ade80':'#f472b6';
+  cx.fillStyle=koClipData.winnerChar==='candy'?'#4ade80':'#f472b6';
   cx.fillText('🐊 '+koClipData.winner+' WINS!',W/2,160);
   // Stats
   cx.font='22px "Space Grotesk",sans-serif';cx.fillStyle='#f0f0f5';

@@ -399,8 +399,8 @@ let activeMutator = MUTATORS[0];
 function rollMutator(){ return pick(MUTATORS); }
 
 // ─── VICTORY FINISHERS ───
-const FINISHERS_GARY = ['BELLY FLOP!!','GATOR CHOMP!!','TAIL TORNADO!!','PILLOW TSUNAMI!!'];
-const FINISHERS_CARL = ['SAX SOLO!!','CROC ROCK!!','SNAP ATTACK!!','FEATHER STORM!!'];
+const FINISHERS_CANDY = ['BELLY FLOP!!','GATOR CHOMP!!','TAIL TORNADO!!','PILLOW TSUNAMI!!'];
+const FINISHERS_HAHZ = ['SAX SOLO!!','CROC ROCK!!','SNAP ATTACK!!','FEATHER STORM!!'];
 
 // ─── KO HIGHLIGHT / CLIP SYSTEM ───
 let koClipData = null; // stores data for generating KO clip
@@ -423,19 +423,19 @@ function captureKOClip(winner, loser){
 
 // ─── SKIN DEFINITIONS ───
 const SKIN_DEFS = {
-  gary: [
-    { id:'default', name:'Default',  src:'gary-sprite-lg.webp', winsReq:0 },
-    { id:'golden',  name:'Golden',   src:'skins/gary-golden.webp', winsReq:5 },
-    { id:'zombie',  name:'Zombie',   src:'skins/gary-zombie.webp', winsReq:10 },
-    { id:'cowboy',  name:'Cowboy',   src:'skins/gary-cowboy.webp', winsReq:25 },
-    { id:'neon',    name:'Neon',     src:'skins/gary-neon.webp', winsReq:50 },
+  candy: [
+    { id:'default', name:'Default',  src:'candy-sprite-lg.webp', winsReq:0 },
+    { id:'golden',  name:'Golden',   src:'skins/candy-golden.webp', winsReq:5 },
+    { id:'zombie',  name:'Zombie',   src:'skins/candy-zombie.webp', winsReq:10 },
+    { id:'cowboy',  name:'Cowboy',   src:'skins/candy-zombie.webp', winsReq:25 },
+    { id:'neon',    name:'Neon',     src:'skins/candy-neon.webp', winsReq:50 },
   ],
-  carl: [
-    { id:'default', name:'Default',  src:'carl-sprite-lg.webp', winsReq:0 },
-    { id:'golden',  name:'Golden',   src:'skins/carl-golden.webp', winsReq:5 },
-    { id:'zombie',  name:'Zombie',   src:'skins/carl-zombie.webp', winsReq:10 },
-    { id:'cowboy',  name:'Cowboy',   src:'skins/carl-cowboy.webp', winsReq:25 },
-    { id:'neon',    name:'Neon',     src:'skins/carl-neon.webp', winsReq:50 },
+  hahz: [
+    { id:'default', name:'Default',  src:'hahz-sprite-lg', winsReq:0 },
+    { id:'golden',  name:'Golden',   src:'skins/hahz-golden.webp', winsReq:5 },
+    { id:'zombie',  name:'Zombie',   src:'skins/hahz-zombie.webp', winsReq:10 },
+    { id:'cowboy',  name:'Cowboy',   src:'skins/hahz-cowboy.webp', winsReq:25 },
+    { id:'neon',    name:'Neon',     src:'skins/hahz-neon.webp', winsReq:50 },
   ],
 };
 
@@ -478,31 +478,31 @@ let imagesLoaded = 0;
 // Critical images — loaded before game starts
 const IMAGE_LIST = [
   ['arena','arena-bg.webp'],
-  ['arenaSwamp','arena-swamp-bg.webp'],
-  ['arenaColosseum','arena-colosseum-bg.webp'],
-  ['gary','gary-sprite-lg.webp'],
-  ['carl','carl-sprite-lg.webp'],
-  ['garyCU','gary-closeup.webp'],
-  ['carlCU','carl-closeup.webp'],
-  // Swing animation frames — Gary
-  ['gary_swing1','gary-swing-1.webp'],
-  ['gary_swing2','gary-swing-2.webp'],
-  ['gary_swing3','gary-swing-3.webp'],
-  // Swing animation frames — Carl
-  ['carl_swing1','carl-swing-1.webp'],
-  ['carl_swing2','carl-swing-2.webp'],
-  ['carl_swing3','carl-swing-3.webp'],
+  ['arenaSwamp','night-club-bg.webp'],
+  ['arenaColosseum','magic-city-bg.webp'],
+  ['candy','candy-sprite-lg.webp'],
+  ['hahz','hahz-sprite-lg'],
+  ['candyCU','candy-closeup.webp'],
+  ['hahzCU','hahz-closeup.webp'],
+  // Swing animation frames — Candy
+  ['candy_swing1','candy-swing-1.webp'],
+  ['candy_swing2','candy-swing-2.webp'],
+  ['candy_swing3','candy-swing-3.webp'],
+  // Swing animation frames — Hahz
+  ['hahz_swing1','hahz-swing-1.webp'],
+  ['hahz_swing2','hahz-swing-2.webp'],
+  ['hahz_swing3','hahz-swing-3.webp'],
 ];
 // Deferred images — loaded in background after game is ready
 const DEFERRED_IMAGES = [
-  ['gary_golden','skins/gary-golden.webp'],
-  ['gary_zombie','skins/gary-zombie.webp'],
-  ['gary_cowboy','skins/gary-cowboy.webp'],
-  ['gary_neon','skins/gary-neon.webp'],
-  ['carl_golden','skins/carl-golden.webp'],
-  ['carl_zombie','skins/carl-zombie.webp'],
-  ['carl_cowboy','skins/carl-cowboy.webp'],
-  ['carl_neon','skins/carl-neon.webp'],
+  ['candy_golden','skins/candy-golden.webp'],
+  ['candy_zombie','skins/candy-zombie.webp'],
+  ['candy_cowboy','skins/candy-cowboy.webp'],
+  ['candy_neon','skins/candy-neon.webp'],
+  ['hahz_golden','skins/hahz-golden.webp'],
+  ['hahz_zombie','skins/hahz-zombie.webp'],
+  ['hahz_cowboy','skins/hahz-cowboy.webp'],
+  ['hahz_neon','skins/hahz-neon.webp'],
 ];
 function loadImages(cb) {
   let total = IMAGE_LIST.length;
@@ -524,8 +524,8 @@ function loadDeferredImages(){
   });
 }
 function getSpriteForCroc(c) {
-  // c.charKey = 'gary' | 'carl', c.skin = skin id
-  const skinMap = { gary: { default:'gary', golden:'gary_golden', zombie:'gary_zombie', cowboy:'gary_cowboy', neon:'gary_neon' }, carl: { default:'carl', golden:'carl_golden', zombie:'carl_zombie', cowboy:'carl_cowboy', neon:'carl_neon' } };
+  // c.charKey = 'candy' | 'hahz', c.skin = skin id
+  const skinMap = { candy: { default:'candy', golden:'candy_golden', zombie:'candy_zombie', cowboy:'candy_cowboy', neon:'candy_neon' }, hahz: { default:'hahz', golden:'hahz_golden', zombie:'hahz_zombie', cowboy:'hahz_cowboy', neon:'hahz_neon' } };
   const key = skinMap[c.charKey]?.[c.skin] || c.charKey;
   return images[key] || images[c.charKey];
 }
@@ -863,8 +863,8 @@ let videoElB = null;
 let activeVidSlot = 'A';
 
 const VID_POOL = {
-  ko_gary:   ['video/ko-gary-wins.mp4','video/ko-gary-wins-2.mp4','video/special-ko.mp4','video/special-lightning.mp4','video/special-freeze.mp4','video/special-saxophone.mp4'],
-  ko_carl:   ['video/ko-carl-wins.mp4','video/ko-carl-wins-2.mp4','video/special-ko.mp4','video/special-lightning.mp4','video/special-mystery.mp4','video/special-tornado.mp4'],
+  ko_candy:   ['video/ko-candy-wins.mp4','video/ko-candy-wins-2.mp4','video/special-ko.mp4','video/special-lightning.mp4','video/special-freeze.mp4','video/special-saxophone.mp4'],
+  ko_hahz:   ['video/ko-hahz-wins.mp4','video/ko-hahz-wins-2.mp4','video/special-ko.mp4','video/special-lightning.mp4','video/special-mystery.mp4','video/special-tornado.mp4'],
   tornado:   ['video/special-tornado.mp4'],
   tailwhip:  ['video/special-tail-whip.mp4'],
   parry:     ['video/special-parry.mp4'],
@@ -943,7 +943,7 @@ async function preloadAllVideos(){
 }
 
 function getKOVideo(winner){
-  return getRotatedVid(winner === p1 ? 'ko_gary' : 'ko_carl');
+  return getRotatedVid(winner === p1 ? 'ko_candy' : 'ko_hahz');
 }
 
 let _activeVideoEl = null; // track which video element is currently the 'live' one
@@ -2644,7 +2644,7 @@ function getSwingFrame(c){
   const progress = 1 - c.atkAnim; // 0→1
   const anticEnd = ATK_ANTIC / ATK_TOTAL;
   const swingEnd = (ATK_ANTIC + ATK_SWING) / ATK_TOTAL;
-  const key = c.charKey || 'gary';
+  const key = c.charKey || 'candy';
   if(progress < anticEnd){
     return images[key + '_swing1']; // wind-up
   } else if(progress < swingEnd){
@@ -2750,7 +2750,7 @@ function drawCroc(c){
       const anticEnd = ATK_ANTIC / ATK_TOTAL;
       const swingEnd = (ATK_ANTIC + ATK_SWING) / ATK_TOTAL;
       if(progress >= anticEnd * 0.7 && progress < swingEnd + 0.12){
-        const ghostFrames = [images[(c.charKey||'gary')+'_swing1'], images[(c.charKey||'gary')+'_swing2']];
+        const ghostFrames = [images[(c.charKey||'candy')+'_swing1'], images[(c.charKey||'candy')+'_swing2']];
         for(let g=ghostFrames.length-1; g>=0; g--){
           const gImg = ghostFrames[g];
           if(!gImg) continue;
@@ -3920,13 +3920,13 @@ function grantInfernoIfColosseum(c, lo){
 function initP(){
   grantInfernoIfColosseum(null, loadout.p1);
   grantInfernoIfColosseum(null, loadout.p2);
-  p1=mkCroc(160,1,'Gator Gary','gary');
+  p1=mkCroc(160,1,'Gator Candy','candy');
   p1.power1=loadout.p1.power1;
   p1.power2=loadout.p1.power2;
   p1.power3=loadout.p1.power3;
   p1.power4=loadout.p1.power4;
   p1.skin=loadout.p1.skin;
-  p2=mkCroc(AW-160-CW,-1,'Croc Carl','carl');
+  p2=mkCroc(AW-160-CW,-1,'Croc Hahz','hahz');
   p2.power1=loadout.p2.power1;
   p2.power2=loadout.p2.power2;
   p2.power3=loadout.p2.power3;
@@ -4162,7 +4162,7 @@ function showPowerUpgradeScreen(player, existingPowers, onDone){
   const ls = $('loadout-screen');
   if(!ls) { onDone(); return; }
   const upgradeSel = {power3:null, power4:null};
-  const playerLabel = player==='p1' ? '🐊 GATOR GARY' : '🐊 CROC CARL';
+  const playerLabel = player==='p1' ? '🐊 GATOR CANDY' : '🐊 CROC HAHZ';
   const playerColor = player==='p1' ? '#4ade80' : '#f472b6';
 
   function renderUpgrade(){
@@ -4313,7 +4313,7 @@ function endMatchInner(w){
   const l=w===p1?p2:p1;
   const wc=w===p1?'var(--p1)':'var(--p2)';
   // Victory finisher text
-  const finisher = w.charKey==='gary' ? pick(FINISHERS_GARY) : pick(FINISHERS_CARL);
+  const finisher = w.charKey==='candy' ? pick(FINISHERS_CANDY) : pick(FINISHERS_HAHZ);
   $('res-winner').textContent=`🐊 ${w.name} ${pick(WIN_LINES)}`;
   $('res-winner').style.color=wc;
   $('res-score').textContent=`${p1.wins} — ${p2.wins}`;
@@ -4322,7 +4322,7 @@ function endMatchInner(w){
   const tier = getPlayerTier();
   const dailyStr = dailyChallenge && !dailyChallengeComplete ? `<div style="grid-column:span 2;padding-top:8px;border-top:1px solid rgba(255,255,255,.06)"><div class="v" style="font-size:14px">${dailyChallenge.icon} ${dailyChallenge.desc}</div><div class="l">DAILY CHALLENGE</div></div>` : (dailyChallengeComplete ? '<div style="grid-column:span 2"><div class="v" style="color:#4ade80">✅ DAILY COMPLETE!</div></div>' : '');
 
-  $('res-grid').innerHTML=`<div><div class="v">${matchStats.p1h}</div><div class="l">Gary Hits</div></div><div><div class="v">${matchStats.p2h}</div><div class="l">Carl Hits</div></div><div><div class="v">${matchStats.p1c}</div><div class="l">Gary Best Combo</div></div><div><div class="v">${matchStats.p2c}</div><div class="l">Carl Best Combo</div></div><div><div class="v">${matchStats.p1p}</div><div class="l">Gary Parries</div></div><div><div class="v">${matchStats.p2p}</div><div class="l">Carl Parries</div></div><div style="grid-column:span 2;border-top:1px solid rgba(255,255,255,.08);padding-top:8px;margin-top:4px"><div class="v" style="font-size:15px">${tier.icon} ${tier.name}</div><div class="l">RANK — ${playerElo} ELO</div></div>${dailyStr}`;
+  $('res-grid').innerHTML=`<div><div class="v">${matchStats.p1h}</div><div class="l">Candy Hits</div></div><div><div class="v">${matchStats.p2h}</div><div class="l">Hahz Hits</div></div><div><div class="v">${matchStats.p1c}</div><div class="l">Candy Best Combo</div></div><div><div class="v">${matchStats.p2c}</div><div class="l">Hahz Best Combo</div></div><div><div class="v">${matchStats.p1p}</div><div class="l">Candy Parries</div></div><div><div class="v">${matchStats.p2p}</div><div class="l">Hahz Parries</div></div><div style="grid-column:span 2;border-top:1px solid rgba(255,255,255,.08);padding-top:8px;margin-top:4px"><div class="v" style="font-size:15px">${tier.icon} ${tier.name}</div><div class="l">RANK — ${playerElo} ELO</div></div>${dailyStr}`;
 
   // Play alternating winner cinematic finishing video (locked = unskippable)
   // Colosseum: play epic trophy celebration video instead of standard KO
@@ -4606,7 +4606,7 @@ function renderLoadoutPhase(totalWins){
   const player = loadoutPhase;
   const isBoth = !pendingIsAI; // 2P mode shows both
 
-  const playerLabel = player==='p1' ? '🐊 GATOR GARY (P1)' : '🐊 CROC CARL (P2)';
+  const playerLabel = player==='p1' ? '🐊 GATOR CANDY (P1)' : '🐊 CROC HAHZ (P2)';
   const playerColor = player==='p1' ? '#4ade80' : '#f472b6';
 
   ls.innerHTML = `
@@ -4632,7 +4632,7 @@ function renderLoadoutPhase(totalWins){
 
       <div class="lo-section-label">SKIN</div>
       <div class="lo-skins" id="lo-skins">
-        ${SKIN_DEFS[player==='p1'?'gary':'carl'].map(sk=>{
+        ${SKIN_DEFS[player==='p1'?'candy':'hahz'].map(sk=>{
           const locked = sk.winsReq>0 && totalWins<sk.winsReq;
           const isSel = loadoutSelections[player].skin===sk.id;
           return `<div class="lo-skin-card ${isSel?'selected':''} ${locked?'locked':''}" data-skin="${sk.id}" data-wins="${sk.winsReq}">
@@ -5141,11 +5141,11 @@ function buildOnlineLoadoutScreen(){
   const ls = $('loadout-screen');
   if(!ls) return;
 
-  // Host picks P1 (Gary), Guest picks P2 (Carl)
+  // Host picks P1 (Candy), Guest picks P2 (Hahz)
   const mySlot = amHost ? 'p1' : 'p2';
-  const playerLabel = amHost ? '\u{1F40A} GATOR GARY (P1)' : '\u{1F40A} CROC CARL (P2)';
+  const playerLabel = amHost ? '\u{1F40A} GATOR CANDY (P1)' : '\u{1F40A} CROC HAHZ (P2)';
   const playerColor = amHost ? '#4ade80' : '#f472b6';
-  const charKey = amHost ? 'gary' : 'carl';
+  const charKey = amHost ? 'candy' : 'hahz';
 
   loadoutSelections[mySlot] = {power1:null,power2:null,skin:'default'};
 
@@ -5475,7 +5475,7 @@ function showShareScreen(){
   cx.font='18px "Bebas Neue",sans-serif';cx.fillStyle='#ff6b35';cx.fillText('K.O. HIGHLIGHT',W/2,88);
   // Winner
   cx.font='bold 42px "Bebas Neue",sans-serif';
-  cx.fillStyle=koClipData.winnerChar==='gary'?'#4ade80':'#f472b6';
+  cx.fillStyle=koClipData.winnerChar==='candy'?'#4ade80':'#f472b6';
   cx.fillText('🐊 '+koClipData.winner+' WINS!',W/2,160);
   // Stats
   cx.font='22px "Space Grotesk",sans-serif';cx.fillStyle='#f0f0f5';
@@ -5781,9 +5781,9 @@ function renderKeyLegend(){
     });
     return h;
   }
-  p1el.innerHTML = buildHTML('p1','GARY (P1)','p1t');
+  p1el.innerHTML = buildHTML('p1','CANDY (P1)','p1t');
   if(!isAI && !isOnline){
-    p2el.innerHTML = buildHTML('p2','CARL (P2)','p2t');
+    p2el.innerHTML = buildHTML('p2','HAHZ (P2)','p2t');
     p2el.style.display = '';
   } else {
     p2el.innerHTML = '';
@@ -5825,7 +5825,7 @@ function renderBindsGrid(){
   ['p1','p2'].forEach(player => {
     const section = document.createElement('div');
     section.className = 'bind-section';
-    const label = player === 'p1' ? '🐊 GATOR GARY (P1)' : '🐊 CROC CARL (P2)';
+    const label = player === 'p1' ? '🐊 GATOR CANDY (P1)' : '🐊 CROC HAHZ (P2)';
     const color = player === 'p1' ? '#4ade80' : '#f472b6';
     section.innerHTML = `<h3 style="color:${color}">${label}</h3>`;
     const actions = Object.keys(ACTION_LABELS);

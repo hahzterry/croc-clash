@@ -7,11 +7,11 @@
     },
     {
       "type": "file",
-      "name": "arena-colosseum-bg.webp"
+      "name": "magic-city-bg.webp"
     },
     {
       "type": "file",
-      "name": "arena-swamp-bg.webp"
+      "name": "night-club-bg.webp"
     },
     {
       "type": "folder",
@@ -19,7 +19,7 @@
       "children": [
         {
           "type": "file",
-          "name": "narr-carl_wins.mp3"
+          "name": "narr-hahz_wins.mp3"
         },
         {
           "type": "file",
@@ -39,7 +39,7 @@
         },
         {
           "type": "file",
-          "name": "narr-gary_wins.mp3"
+          "name": "narr-candy_wins.mp3"
         },
         {
           "type": "file",
@@ -85,27 +85,27 @@
     },
     {
       "type": "file",
-      "name": "carl-closeup.webp"
+      "name": "hahz-closeup.webp"
     },
     {
       "type": "file",
-      "name": "carl-sprite-lg.webp"
+      "name": "hahz-sprite-lg"
     },
     {
       "type": "file",
-      "name": "carl-sprite.webp"
+      "name": "hahz-sprite.webp"
     },
     {
       "type": "file",
-      "name": "carl-swing-1.webp"
+      "name": "hahz-swing-1.webp"
     },
     {
       "type": "file",
-      "name": "carl-swing-2.webp"
+      "name": "hahz-swing-2.webp"
     },
     {
       "type": "file",
-      "name": "carl-swing-3.webp"
+      "name": "hahz-swing-3.webp"
     },
     {
       "type": "file",
@@ -113,27 +113,27 @@
     },
     {
       "type": "file",
-      "name": "gary-closeup.webp"
+      "name": "candy-closeup.webp"
     },
     {
       "type": "file",
-      "name": "gary-sprite-lg.webp"
+      "name": "candy-sprite-lg.webp"
     },
     {
       "type": "file",
-      "name": "gary-sprite.webp"
+      "name": "candy-sprite.webp"
     },
     {
       "type": "file",
-      "name": "gary-swing-1.webp"
+      "name": "candy-swing-1.webp"
     },
     {
       "type": "file",
-      "name": "gary-swing-2.webp"
+      "name": "candy-swing-2.webp"
     },
     {
       "type": "file",
-      "name": "gary-swing-3.webp"
+      "name": "candy-swing-3.webp"
     },
     {
       "type": "folder",
@@ -207,35 +207,35 @@
       "children": [
         {
           "type": "file",
-          "name": "carl-cowboy.webp"
+          "name": "hahz-cowboy.webp"
         },
         {
           "type": "file",
-          "name": "carl-golden.webp"
+          "name": "hahz-golden.webp"
         },
         {
           "type": "file",
-          "name": "carl-neon.webp"
+          "name": "hahz-neon.webp"
         },
         {
           "type": "file",
-          "name": "carl-zombie.webp"
+          "name": "hahz-zombie.webp"
         },
         {
           "type": "file",
-          "name": "gary-cowboy.webp"
+          "name": "candy-zombie.webp"
         },
         {
           "type": "file",
-          "name": "gary-golden.webp"
+          "name": "candy-golden.webp"
         },
         {
           "type": "file",
-          "name": "gary-neon.webp"
+          "name": "candy-neon.webp"
         },
         {
           "type": "file",
-          "name": "gary-zombie.webp"
+          "name": "candy-zombie.webp"
         }
       ]
     },
@@ -257,19 +257,19 @@
         },
         {
           "type": "file",
-          "name": "ko-carl-wins-2.mp4"
+          "name": "ko-hahz-wins-2.mp4"
         },
         {
           "type": "file",
-          "name": "ko-carl-wins.mp4"
+          "name": "ko-hahz-wins.mp4"
         },
         {
           "type": "file",
-          "name": "ko-gary-wins-2.mp4"
+          "name": "ko-candy-wins-2.mp4"
         },
         {
           "type": "file",
-          "name": "ko-gary-wins.mp4"
+          "name": "ko-candy-wins.mp4"
         },
         {
           "type": "file",
