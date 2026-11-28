@@ -5356,8 +5356,8 @@ $('lobby-back').addEventListener('click',()=>{
 $('lobby-share').addEventListener('click',()=>{
   const code = $('lobby-room-code')?.textContent?.trim();
   if(!code) return;
-  const pwaBase = 'https://crashout-atl.vercel.app/';
-  const url = pwaBase + '?room=' + code;
+  const pwaBase = window.location.origin + window.location.pathname;
+  const url = pwaBase + '?room=' + encodeURIComponent(code);
   const msg = '\uD83D\uDC0A Join my Crashout ATL match! ' + url;
   // TikTok in-app share
   if(typeof TT !== 'undefined' && TT.isInTikTok()){
